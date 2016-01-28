@@ -23,47 +23,6 @@ You can use `vh.starttime` to calculate how many seconds have passed since the h
 Messaging methods
 =================
 
-SendDataToUser
---------------
-
-**Call:** `vh.SendDataToUser(data, nick)`
-
-**Arguments:** `data` (str), `nick` (str).
-
-This method sends the raw message `data` to a user with the given `nick`. Remember to end `data` with a pipe character ("|"). For example:
-
-    import vh
-    vh.SendDataToUser("<HubSecurity> You should change you nick prefix to " + prefix + "|", "Mario")
-    vh.SendDataToUser("$ForceMove redirectarray:no-ip.org:3333|", "Mario")
-
-
-SendDataToAll
--------------
-
-**Call:** `vh.SendDataToAll(data, min_class, max_class)`
-
-**Arguments:** `data` (str), `min_class` (int), `max_class` (int).
-
-This method sends the raw message `data` to all users with class between `min_class` and `max_class` (inclusive) with the sender identified by the nick `as_nick`. You are required to end the message with a pipe character ("|"). For example:
-
-    import vh
-    vh.SendDataToAll("$OpList " + oplist + "|", 0, 10)
-    vh.SendDataToAll("<Mario>" + message + "|", 5, 10)
-    vh.SendDataToAll("$HubName This is my hub- And this is the topic|", 0, 10)
-
-
-SendPMToAll
------------
-
-**Call:** `vh.SendPMToAll(data, as_nick, min_class, max_class)`
-
-**Arguments:** `data` (str), `as_nick` (str), `min_class` (int), `max_class` (int).
-
-This method sends the raw message `data` to all users with class between `min_class` and `max_class` (inclusive) with the sender identified by the nick `as_nick`. You are required to end the message with a pipe character ("|"). For example:
-
-    import vh
-    vh.SendPMToAll("<" + vh.botname + "> Hello, operators!|", vh.opchatname, 3, 10)
-
 
 mc
 ------------
@@ -75,7 +34,7 @@ mc
 This method sends a new text `message` to the main chat under the name of hub_security (`vh.botname`). For example:
 
     import vh
-    vh.mc("Please write +faq to read our FAQ before you start posting silly questions.")
+    vh.mc("Please write +faq to read our FAQ before you start posting questions.")
 
 
 classmc
@@ -102,7 +61,7 @@ This method sends a new text `message` in the main chat to the user identified b
 
     import vh
     def OnUserLogin(nick):
-        vh.usermc("Welcome to the hub, %s. To join the game, write +start." % nick, nick)
+        vh.usermc("Welcome, %s. To join the game, write +start." % nick, nick)
 
 
 pm
@@ -113,4 +72,47 @@ pm
 **Arguments:** `message` (str), `nick` (str).
 
 This method is similar to `vh.usermc`, but the `message` is sent as a private message (PM).
+
+
+SendDataToUser
+--------------
+
+**Call:** `vh.SendDataToUser(data, nick)`
+
+**Arguments:** `data` (str), `nick` (str).
+
+This method sends the *raw* message `data` to a user with the given `nick`. Remember to end `data` with a pipe character ("|"). For example:
+
+    import vh
+    vh.SendDataToUser("<BOT> Change you nick prefix to " + prefix + "|", "Mario")
+    vh.SendDataToUser("$ForceMove redirectarray:no-ip.org:3333|", "Mario")
+
+
+SendDataToAll
+-------------
+
+**Call:** `vh.SendDataToAll(data, min_class, max_class)`
+
+**Arguments:** `data` (str), `min_class` (int), `max_class` (int).
+
+This method sends the *raw* message `data` to all users with class between `min_class` and `max_class` (inclusive) with the sender identified by the nick `as_nick`. You are required to end the message with a pipe character ("|"). For example:
+
+    import vh
+    vh.SendDataToAll("$OpList " + oplist + "|", 0, 10)
+    vh.SendDataToAll("<Mario>" + message + "|", 5, 10)
+    vh.SendDataToAll("$HubName This is my hub- And this is the topic|", 0, 10)
+
+
+SendPMToAll
+-----------
+
+**Call:** `vh.SendPMToAll(data, as_nick, min_class, max_class)`
+
+**Arguments:** `data` (str), `as_nick` (str), `min_class` (int), `max_class` (int).
+
+This method sends the *raw* message `data` to all users with class between `min_class` and `max_class` (inclusive) with the sender identified by the nick `as_nick`. You are required to end the message with a pipe character ("|"). For example:
+
+    import vh
+    vh.SendPMToAll("<" + vh.botname + "> Hello, operators!|", vh.opchatname, 3, 10)
+
 

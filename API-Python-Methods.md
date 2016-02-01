@@ -1,7 +1,7 @@
-Python plugin methods
+Introduction
 =====================
 
-A Python script can make Verlihub perform various actions through the use of callbacks. Callbacks are special functions defined in the vh module, so to use them in your script you must first import the vh module (by writing `import vh` at the beginning of your script).
+A Python script can make Verlihub perform various actions through the use of callbacks. Callbacks are special functions defined in the vh module, so to use them in your script you must first import that module (i.e. by writing `import vh` at the beginning of your script).
 
 In addition to those functions there are also a few constant properties that you may find useful. Therefore let us have a look at them first:
 
@@ -20,8 +20,10 @@ You can use `vh.starttime` to calculate how many seconds have passed since the h
 
 
 
-Messaging methods
+Sending messages
 =================
+
+**General notice:** When we use the name `message` for a function argument, it means normal text. But when we mention `data`, it means a *raw* message that can include NMDC commands (like $ForceMove, for example) and must be terminated by the pipe character ("|"). 
 
 
 mc
@@ -34,7 +36,7 @@ mc
 This method sends a new text `message` to the main chat under the name of hub_security (`vh.botname`). For example:
 
     import vh
-    vh.mc("Please write +faq to read our FAQ before you start posting questions.")
+    vh.mc("Please write +faq to read our FAQ before you start asking questions.")
 
 
 classmc
@@ -114,5 +116,125 @@ This method sends the *raw* message `data` to all users with class between `min_
 
     import vh
     vh.SendPMToAll("<" + vh.botname + "> Hello, operators!|", vh.opchatname, 3, 10)
+
+
+
+User information
+================
+
+GetUserClass
+
+GetUserHost
+
+GetUserIP
+
+GetUserCC
+
+GetMyINFO
+
+SetMyINFO
+
+GetUsersCount
+
+GetTotalShareSize
+
+GetNickList
+
+GetRawNickList
+
+GetOPList
+
+GetRawOPList
+
+
+
+Managing users
+==============
+
+CloseConnection
+
+KickUser
+
+Ban
+
+UserRestrictions
+
+
+
+Controlling the Hub
+===================
+
+ParseCommand
+
+SetConfig
+
+GetConfig
+
+AddRobot
+
+DelRobot
+
+
+
+Topic
+------------------
+
+**Call:** `vh.Topic(topic=None)`
+
+**Arguments:** `topic` (str, optional argument).
+
+This method returns a string with the current topic of the hub or sets a new one (when it is called with an argument).
+
+    import vh
+    old_topic = vh.Topic()
+    new_topic = vh.Topic("Finally, it's the weekend!")
+
+
+
+SQL
+------------------
+
+**Call:** `vh.SQL(query, limit=100)`
+
+**Arguments:** `query` (str), `limit` (int, optional argument).
+
+**Returns:** (`success`, `rows`) where `success` is an int and `rows` is a list.
+
+The SQL method executes an SQL `query` and returns a tuple with two elements: an integer `success` (equal 1 if the call was successful or 0 if it wasn't) and a list `rows` (storing the output of the query or being empty if no results were returned). The maximum number of results returned is 100. To change that number you can use the optional second parameter, `limit`.
+
+    import vh
+    success, rows = vh.SQL("SELECT `nick`, `class` FROM `reglist` WHERE `nick` LIKE '%Mar%'")
+    if success:
+        for row in rows:
+            nick, cls = row[0], int(row[1])
+            # Now do something with nick and cls...
+
+
+
+Utility methods
+===============
+
+GetIPCC
+
+GetIPCN
+
+encode
+-------
+
+This method converts the following characters to their applicable entities for the given `string`:
+
+| Character | Entity |
+|-----------|------------|
+|? | &amp;#5;|
+|$ | &amp;#36;|
+|` | &amp;#96;|
+|\ | &amp;#124;|
+|~ | &amp;#126;|
+
+**Input parameters**: **1=** string
+
+decode
+------
+
 
 
